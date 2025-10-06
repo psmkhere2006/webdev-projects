@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Anime.js SVG Filter + Points</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* Simple centering and color */
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #0f0f12;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    svg { 
+      display: block; 
+      color: #a78bfa; /* currentColor for the polygon fill */
+    }
+  </style>
+</head>
+<body>
+
+  <svg width="256" height="256" viewBox="0 0 128 128" aria-label="Morphing polygon with displacement">
+    <defs>
+      <filter id="displacementFilter">
+        <feTurbulence type="turbulence" numOctaves="2" baseFrequency="0" result="turbulence"/>
+        <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="1" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+
+    <!-- Apply the filter directly on the polygon -->
+    <polygon
+      filter="url(#displacementFilter)"
+      points="64 128 8.574 96 8.574 32 64 0 119.426 32 119.426 96"
+      fill="currentColor"
+    />
+  </svg>
+
+  <!-- Anime.js v3 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script>
+    // Grab SVG nodes
+    const poly = document.querySelector('polygon');
+    const turb = document.querySelector('feTurbulence');
+    const disp = document.querySelector('feDisplacementMap');
+
+    // 1) Morph polygon points back and forth
+    anime({
+      targets: poly,
+      points: [
+        { value: '64 68.64 8.574 100 63.446 67.68 64 4 64.554 67.68 119.426 100' }, // target shape
+        { value: '64 128 8.574 96 8.574 32 64 0 119.426 32 119.426 96' }            // original hex-ish
+      ],
+      duration: 2000,
+      easing: 'easeInOutSine',
+      direction: 'alternate',
+      loop: true
+    });
+
+    // 2) Animate filter attributes (use an object + update to set attributes reliably)
+    const state = { baseFreq: 0, dispScale: 1 };
+
+    anime({
+      targets: state,
+      baseFreq: [0, 0.05],   // feTurbulence baseFrequency
+      dispScale: [1, 15],    // feDisplacementMap scale
+      duration: 2000,
+      easing: 'linear',
+      direction: 'alternate',
+      loop: true,
+      update: () => {
+        turb.setAttribute('baseFrequency', state.baseFreq);
+        disp.setAttribute('scale', state.dispScale);
+      }
+    });
+  </script>
+</body>
+</html>

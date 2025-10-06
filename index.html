@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      :root {
+        --mbot-accent: #0ea5e9;
+        --mbot-bg: #ffffff;
+        --mbot-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        --mbot-radius: 14px;
+        --mbot-z: 9999;
+      }
+
+      /* launcher button */
+      .mbot-launcher {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: var(--mbot-z);
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border: none;
+        border-radius: 50%;
+        background: var(--mbot-accent);
+        color: #fff;
+        box-shadow: var(--mbot-shadow);
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .mbot-launcher:hover {
+        transform: translateY(-1px);
+      }
+      .mbot-launcher svg {
+        fill: #fff;
+      }
+
+      /* widget */
+      .mbot-widget {
+        position: fixed;
+        right: 20px;
+        bottom: 88px;
+        z-index: var(--mbot-z);
+        width: 340px;
+        max-width: calc(100vw - 40px);
+        height: 430px;
+        background: var(--mbot-bg);
+        border-radius: var(--mbot-radius);
+        box-shadow: var(--mbot-shadow);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: mbot-pop 0.18s ease;
+      }
+      @keyframes mbot-pop {
+        from {
+          transform: scale(0.98);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .mbot-header {
+        padding: 12px 14px;
+        background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .mbot-title {
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .mbot-sub {
+        font-size: 0.8rem;
+        opacity: 0.9;
+      }
+      .mbot-close {
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .mbot-messages {
+        padding: 12px;
+        gap: 10px;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        background: #f8fafc;
+      }
+      .mbot-bubble {
+        max-width: 78%;
+        padding: 10px 12px;
+        border-radius: 14px;
+        line-height: 1.35;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .mbot-bubble.user {
+        align-self: flex-end;
+        background: #e0f2fe;
+      }
+      .mbot-bubble.bot {
+        align-self: flex-start;
+      }
+      .mbot-typing {
+        opacity: 0.7;
+        font-style: italic;
+      }
+
+      .mbot-input {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        background: #fff;
+        border-top: 1px solid #e5e7eb;
+      }
+      .mbot-input input {
+        flex: 1;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 10px 12px;
+        outline: none;
+      }
+      .mbot-send {
+        background: var(--mbot-accent);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 0 14px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Chatbot -->
+    <button
+      id="mbot-launcher"
+      class="mbot-launcher"
+      aria-label="Open chat"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+    >
+      <!-- chat icon (SVG) -->
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path
+          d="M12 3C6.48 3 2 6.94 2 11.8c0 2.35 1.17 4.47 3.06 6.02L4 22l4.5-2.42c1.07.3 2.22.47 3.5.47 5.52 0 10-3.94 10-8.85S17.52 3 12 3zM7 11h10v2H7v-2z"
+        />
+      </svg>
+    </button>
+
+    <div
+      id="mbot-widget"
+      class="mbot-widget"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="mbot-title"
+      hidden
+    >
+      <header class="mbot-header">
+        <div>
+          <div id="mbot-title" class="mbot-title">Ask Mani’s Bot</div>
+          <div class="mbot-sub">About me • projects • skills</div>
+        </div>
+        <button class="mbot-close" aria-label="Close chat">✕</button>
+      </header>
+
+      <main class="mbot-messages" id="mbot-messages" aria-live="polite"></main>
+
+      <form id="mbot-form" class="mbot-input" autocomplete="off">
+        <input
+          id="mbot-text"
+          type="text"
+          placeholder="Type your question…"
+          required
+        />
+        <button class="mbot-send" aria-label="Send">Send</button>
+      </form>
+    </div>
+    <script>
+      (function () {
+        const launcher = document.getElementById("mbot-launcher");
+        const widget = document.getElementById("mbot-widget");
+        const closeBtn = widget.querySelector(".mbot-close");
+        const form = document.getElementById("mbot-form");
+        const input = document.getElementById("mbot-text");
+        const pane = document.getElementById("mbot-messages");
+
+        // ---- Knowledge base (edit this for your info) ----
+        const KB = [
+          {
+            patterns: [["who", "mani"], ["about", "mani"], ["introduce"]],
+            reply:
+              "Hey! I’m <b>Mani</b>, a first-year BTech (ISE) student and web developer. I build responsive sites with HTML, CSS, JavaScript and I’m learning the MERN stack.",
+          },
+
+          {
+            patterns: [["skills"], ["tech", "stack"], ["what", "know"]],
+            reply:
+              "Core skills: HTML, CSS (Flexbox/Grid, Bootstrap), JavaScript (ES6), Git/GitHub. Currently learning React and Node.js.",
+          },
+
+          {
+            patterns: [["projects"], ["show", "work"]],
+            reply:
+              "Recent projects: Amazon-style storefront (orders, cart, tracking), a responsive portfolio, and small JS utilities. I can share links or GitHub on request.",
+          },
+
+          {
+            patterns: [["hire"], ["open", "opportunities"], ["intern"]],
+            reply:
+              "I’m open to internships, freelance, and collabs. Reach me at <a href='mailto:yourmail@example.com'>yourmail@example.com</a> or LinkedIn.",
+          },
+
+          {
+            patterns: [["contact"], ["email"], ["linkedin"]],
+            reply:
+              "Email: <a href='mailto:yourmail@example.com'>yourmail@example.com</a><br>LinkedIn: <a href='https://www.linkedin.com/in/your-handle' target='_blank' rel='noopener'>linkedin.com/in/your-handle</a>",
+          },
+
+          {
+            patterns: [["education"], ["college"]],
+            reply:
+              "I’m pursuing BTech in Information Science & Engineering. I enjoy building projects and participating in hackathons.",
+          },
+
+          {
+            patterns: [["resume"], ["cv"]],
+            reply:
+              "Here’s my resume: <a href='/resume.pdf' target='_blank' rel='noopener'>Download PDF</a>.",
+          },
+        ];
+
+        // ---- helpers ----
+        const norm = (s) =>
+          s
+            .toLowerCase()
+            .replace(/[^\p{L}\p{N}\s]/gu, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+        function matchIntent(q) {
+          const text = norm(q);
+          // score by number of keywords matched (highest wins)
+          let best = { score: 0, reply: null };
+          KB.forEach((it) => {
+            it.patterns.forEach((words) => {
+              const ok = words.every((w) => text.includes(w));
+              if (ok && words.length > best.score)
+                best = { score: words.length, reply: it.reply };
+            });
+          });
+          return (
+            best.reply ||
+            "I’m not sure yet—but ask me about my <b>skills</b>, <b>projects</b>, or <b>contact</b>."
+          );
+        }
+
+        function addBubble(html, who = "bot") {
+          const div = document.createElement("div");
+          div.className = `mbot-bubble ${who}`;
+          div.innerHTML = html;
+          pane.appendChild(div);
+          pane.scrollTop = pane.scrollHeight;
+        }
+
+        function setOpen(open) {
+          widget.hidden = !open;
+          launcher.setAttribute("aria-expanded", String(open));
+          if (open) {
+            setTimeout(() => input.focus(), 50);
+          }
+        }
+
+        // ---- events ----
+        launcher.addEventListener("click", () => setOpen(widget.hidden));
+        closeBtn.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !widget.hidden) setOpen(false);
+        });
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = input.value.trim();
+          if (!text) return;
+          addBubble(text, "user");
+          input.value = "";
+
+          // typing indicator
+          const typing = document.createElement("div");
+          typing.className = "mbot-bubble bot mbot-typing";
+          typing.textContent = "Typing…";
+          pane.appendChild(typing);
+          pane.scrollTop = pane.scrollHeight;
+
+          setTimeout(() => {
+            typing.remove();
+            addBubble(matchIntent(text), "bot");
+            // optional: save to localStorage if you want persistence
+          }, 350);
+        });
+
+        // greet on first open (optional)
+        let greeted = false;
+        launcher.addEventListener("click", () => {
+          if (!greeted && widget.hidden === false) {
+            greeted = true;
+            addBubble(
+              "Hi, I’m Mani’s bot. Ask me about his skills, projects, or how to contact him."
+            );
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

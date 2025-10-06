@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Clone</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Added CDN (Font Awesome) - Content Delivery Network. -->
+    <!-- 
+>>Font Sizes: rem for consistency and scalability.
+>>>Width and Height: % or vw/vh for responsive layouts.
+>>Margins and Padding: rem for uniform spacing, % for responsiveness.
+>>>Border Radius: px for precision, em for scalable shapes, % for responsive shapes.
+>>Line Height: Unitless or em for proportional spacing.
+>>>Layouts: fr for grid, px, rem, or % for flexbox. -->
+
+    <header>
+      <div class="navbar">
+        <div class="nav-left">
+          <div class="nav-logo">
+            <a href="https://www.amazon.com/" target="_blank"
+              ><img class="logo" src="/Amazon Clone/amazon_logo.png"
+            /></a>
+          </div>
+          <div class="nav-address">
+            <div class="nav-map-logo">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="nav-address-lines">
+              <span class="line1">Deliver to</span>
+              <span class="line2">India</span>
+            </div>
+          </div>
+        </div>
+        <div class="nav-search">
+          <select>
+            <option>All</option>
+          </select>
+          <input class="searchbar" placeholder="Search Amazon" />
+          <div class="nav-search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+        </div>
+        <div class="nav-tools-section">
+          <div class="nav-lang">
+            <img
+              class="lang-selector"
+              src="https://cdn.britannica.com/33/4833-004-828A9A84/Flag-United-States-of-America.jpg"
+            />
+            <div class="nav-lang-line">EN</div>
+            <div class="nav-lang-arrow">
+              <i class="fa-solid fa-caret-down"></i>
+            </div>
+          </div>
+          <div class="nav-accounts">
+            <span class="nav-acc-line1"> Hello, sign in </span>
+            <span class="nav-acc-line2">
+              Account & Lists
+              <span class="nav-acc-arrow">
+                <i class="fa-solid fa-caret-down"></i>
+              </span>
+            </span>
+          </div>
+          <div class="nav-orders">
+            <span class="nav-orders-line1"> Returns </span>
+            <span class="nav-orders-line2"> & Orders </span>
+          </div>
+          <div class="nav-cart">
+            <span class="nav-cart-count">0</span>
+            <span class="nav-cart-logo">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </span>
+            <span class="nav-cart-text">Cart</span>
+          </div>
+        </div>
+      </div>
+      <div class="nav-shop">
+        <div class="hamburger-menu">
+          <i class="fa-solid fa-bars"></i>
+          <span class="menu-all">All</span>
+        </div>
+        <div class="nav-shop-options">
+          <div class="option">Today's Deals</div>
+          <div class="option">Customer Service</div>
+          <div class="option">Registry</div>
+          <div class="option">Gift Cards</div>
+          <div class="option">Sell</div>
+        </div>
+        <div class="slot"></div>
+      </div>
+    </header>
+    <div class="page-content">
+      <img
+        class="landscape-cropped-image"
+        alt="Gaming Essentials"
+        src="https://m.media-amazon.com/images/I/61CiqVTRBEL._SX3000_.jpg"
+      />
+
+      <div class="layout-section">
+        <div class="banner">
+          <div class="amazon-india-link">
+            <span
+              >You are on amazon.com. You can also shop on Amazon India for
+              millions of products with fast local delivery.
+              <a href="#">Click here to go to amazon.in</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-layout">
+          <div class="card">
+            <div class="card-header">
+              <strong>Gaming accesories</strong>
+            </div>
+            <div class="card-section">
+              <div class="card-images">
+                <img
+                  alt="Gaming sound gear"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1600186279172-fdbaefd74383?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGdhbWluZyUyMGhlYWRzZXR8ZW58MHx8MHx8fDA%3D"
+                />
+                <div class="image-title">Headsets</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Keypad"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1689691811704-ae78d70117ce?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODB8fGdhbWluZyUyMGtleWJvYXJkc3xlbnwwfHwwfHx8MA%3D%3D"
+                />
+                <div class="image-title">Keyboards</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Mouse controller"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1627745214193-2bcefc681524?q=80&w=1530&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                />
+                <div class="image-title">Computer mice</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Armchairs"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1486946255434-2466348c2166?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGdhbWluZyUyMGNoYWlyfGVufDB8fDB8fHww"
+                />
+                <div class="image-title">Chairs</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>See more</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <strong>Shop deals in Fashion</strong>
+            </div>
+            <div class="card-section">
+              <div class="card-images">
+                <img
+                  alt="Denim bottoms"
+                  class="image"
+                  src="https://plus.unsplash.com/premium_photo-1674828601362-afb73c907ebe?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8amVhbnN8ZW58MHx8MHx8fDA%3D"
+                />
+                <div class="image-title">Jeans under $50</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Cover-ups"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8dG9wcyUyMHRvJTIwd2VhcnxlbnwwfHwwfHx8MA%3D%3D"
+                />
+                <div class="image-title">Tops under $25</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Outfits"
+                  class="image"
+                  src="https://plus.unsplash.com/premium_photo-1673481601147-ee95199d3896?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZHJlc3Nlc3xlbnwwfHwwfHx8MA%3D%3D"
+                />
+                <div class="image-title">Dresses under $30</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Footwear"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNob2VzfGVufDB8fDB8fHww"
+                />
+                <div class="image-title">Shoes under $50</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>See all deals</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <strong>Refresh your space</strong>
+            </div>
+            <div class="card-section">
+              <div class="card-images">
+                <img
+                  alt="Banqueting"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1487357911997-0785d96c024f?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGRpbmluZ3xlbnwwfHwwfHx8MA%3D%3D"
+                />
+                <div class="image-title">Dining</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Habitat"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1522444195799-478538b28823?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aG9tZXxlbnwwfHwwfHx8MA%3D%3D"
+                />
+                <div class="image-title">Home</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Cooking quarters"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8a2l0Y2hlbnxlbnwwfHwwfHx8MA%3D%3D"
+                />
+                <div class="image-title">Kitchen</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Fitness and grooming"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fEhlYWx0aCUyMGFuZCUyMGJlYXV0eXxlbnwwfHwwfHx8MA%3D%3D"
+                />
+                <div class="image-title">Health and Beauty</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>See more</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <strong>Deals in PCs</strong>
+            </div>
+            <div class="card-section">
+              <div class="card-images">
+                <img
+                  alt="Gaming setup"
+                  class="image-deals"
+                  src="https://images.unsplash.com/photo-1625633979481-bcbaa10165f0?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fGNwdSUyMHJ5emVufGVufDB8fDB8fHww"
+                />
+              </div>
+            </div>
+            <div class="deals-card-footer">
+              <span>Shop now</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <strong>Toys under $25</strong>
+            </div>
+            <div class="card-section">
+              <div class="card-images">
+                <img
+                  alt="Playthings"
+                  class="image-deals"
+                  src="https://plus.unsplash.com/premium_photo-1664373233010-7c4abae40f78?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dGVkZHklMjBiZWFyfGVufDB8fDB8fHww"
+                />
+              </div>
+            </div>
+            <div class="deals-card-footer">
+              <span>Shop now</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <strong>Fashion trends you like</strong>
+            </div>
+            <div class="card-section">
+              <div class="card-images">
+                <img
+                  alt="Outfits"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1640923160720-35dddb6348ab?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGRyZXNzZXN8ZW58MHx8MHx8fDA%3D"
+                />
+                <div class="image-title">Dresses</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Knit garments"
+                  class="image"
+                  src="https://plus.unsplash.com/premium_photo-1670512206220-1d9b433d812e?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fGtuaXRzfGVufDB8fDB8fHww"
+                />
+                <div class="image-title">Knits</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Outerwear"
+                  class="image"
+                  src="https://plus.unsplash.com/premium_photo-1673627557215-1f9ad81b9004?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fEphY2tldHN8ZW58MHx8MHx8fDA%3D"
+                />
+                <div class="image-title">Jackets</div>
+              </div>
+              <div class="card-images">
+                <img
+                  alt="Ornaments"
+                  class="image"
+                  src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8amV3ZWxyeXxlbnwwfHwwfHx8MA%3D%3D"
+                />
+                <div class="image-title">Jewelry</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>Explore more</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <strong>Beauty steals under $25</strong>
+            </div>
+            <div class="card-section">
+              <div class="card-images">
+                <img
+                  alt="Cosmetic finds"
+                  class="image-deals"
+                  src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fEJlYXV0eSUyMHN0ZWFscyUyMGFtYXpvbnxlbnwwfHwwfHx8MA%3D%3D"
+                />
+              </div>
+            </div>
+            <div class="deals-card-footer">
+              <span>Shop now</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <strong>Home décor under $50</strong>
+            </div>
+            <div class="card-section">
+              <div class="card-images">
+                <img
+                  alt="Home furnishings"
+                  class="image-deals"
+                  src="https://images.unsplash.com/photo-1528557242643-e981f34a4058?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGhvbWUlMjBkZWNvcnxlbnwwfHwwfHx8MA%3D%3D"
+                />
+              </div>
+            </div>
+            <div class="deals-card-footer">
+              <span>Shop now</span>
+            </div>
+          </div>
+        </div>
+        <div class="products-widget">
+          <h3>Best Sellers in Cell Phones & Accessories</h3>
+          <div class="widget-images">
+            <img
+              alt="Smartphones and add-ons"
+              class="product-image"
+              src="https://m.media-amazon.com/images/I/71vk1UJniHL._AC_SY200_.jpg"
+            />
+            <img
+              alt="Smartphones and add-ons"
+              class="product-image"
+              src="https://m.media-amazon.com/images/I/61XaXw+DDRL._AC_SY200_.jpg"
+            />
+            <img
+              alt="Smartphones and add-ons"
+              class="product-image"
+              src="https://m.media-amazon.com/images/I/71aodrmIgCL._AC_SY200_.jpg"
+            />
+            <img
+              alt="Smartphones and add-ons"
+              class="product-image"
+              src="https://m.media-amazon.com/images/I/71OicfvCsbL._AC_SY200_.jpg"
+            />
+            <img
+              alt="Smartphones and add-ons"
+              class="product-image"
+              src="https://m.media-amazon.com/images/I/61wDa7Ea5TL._AC_SY200_.jpg"
+            />
+            <img
+              alt="Smartphones and add-ons"
+              class="product-image"
+              src="https://m.media-amazon.com/images/I/41iWogJnZQL._AC_SY200_.jpg"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-frame">
+      <div class="carousel-border">
+        <div class="carousel-shoveler">
+          <div class="carousel-header">
+            <h3>
+              Customers who viewed items in your browsing history also viewed
+            </h3>
+            <span class="page-count">Page 1 of 7</span>
+          </div>
+          <div class="carousel-card-section">
+            <div class="carousel-card">
+              <img
+                alt="#"
+                class="carousel-image"
+                src="https://images-na.ssl-images-amazon.com/images/I/61sT2ElLETL._AC_UL165_SR165,165_.jpg"
+              />
+              <div class="carousel-card-details">
+                <span class="carousel-image-details">
+                  JONZOO LCD Writing Tablet 11 inch, Erasable Writing Drawing
+                  Board Doodle Pads with Magnets, Electronic Drawing Tablet
+                  Writin...
+                </span>
+                <span class="carousel-rating-section">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                  <!-- <i class="fa-regular fa-star"></i> -->
+                  <span class="rating-count">4,369</span>
+                </span>
+                <span class="carousel-pricing">
+                  <sup class="price-symbol">INR</sup>
+                  <span class="price-whole">3,272.74</span>
+                </span>
+                <span class="amz-description"> FREE Shipping by Amazon </span>
+              </div>
+            </div>
+            <div class="carousel-card">
+              <img
+                alt="#"
+                class="carousel-image"
+                src="https://images-na.ssl-images-amazon.com/images/I/61sT2ElLETL._AC_UL165_SR165,165_.jpg"
+              />
+              <div class="carousel-card-details">
+                <span class="carousel-image-details">
+                  JONZOO LCD Writing Tablet 11 inch, Erasable Writing Drawing
+                  Board Doodle Pads with Magnets, Electronic Drawing Tablet
+                  Writin...
+                </span>
+                <span class="carousel-rating-section">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                  <!-- <i class="fa-regular fa-star"></i> -->
+                  <span class="rating-count">4,369</span>
+                </span>
+                <span class="carousel-pricing">
+                  <sup class="price-symbol">INR</sup>
+                  <span class="price-whole">3,272.74</span>
+                </span>
+                <span class="amz-description"> FREE Shipping by Amazon </span>
+              </div>
+            </div>
+            <div class="carousel-card">
+              <img
+                alt="#"
+                class="carousel-image"
+                src="https://images-na.ssl-images-amazon.com/images/I/61sT2ElLETL._AC_UL165_SR165,165_.jpg"
+              />
+              <div class="carousel-card-details">
+                <span class="carousel-image-details">
+                  JONZOO LCD Writing Tablet 11 inch, Erasable Writing Drawing
+                  Board Doodle Pads with Magnets, Electronic Drawing Tablet
+                  Writin...
+                </span>
+                <span class="carousel-rating-section">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                  <!-- <i class="fa-regular fa-star"></i> -->
+                  <span class="rating-count">4,369</span>
+                </span>
+                <span class="carousel-pricing">
+                  <sup class="price-symbol">INR</sup>
+                  <span class="price-whole">3,272.74</span>
+                </span>
+                <span class="amz-description"> FREE Shipping by Amazon </span>
+              </div>
+            </div>
+            <div class="carousel-card">
+              <img
+                alt="#"
+                class="carousel-image"
+                src="https://images-na.ssl-images-amazon.com/images/I/61sT2ElLETL._AC_UL165_SR165,165_.jpg"
+              />
+              <div class="carousel-card-details">
+                <span class="carousel-image-details">
+                  JONZOO LCD Writing Tablet 11 inch, Erasable Writing Drawing
+                  Board Doodle Pads with Magnets, Electronic Drawing Tablet
+                  Writin...
+                </span>
+                <span class="carousel-rating-section">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                  <!-- <i class="fa-regular fa-star"></i> -->
+                  <span class="rating-count">4,369</span>
+                </span>
+                <span class="carousel-pricing">
+                  <sup class="price-symbol">INR</sup>
+                  <span class="price-whole">3,272.74</span>
+                </span>
+                <span class="amz-description"> FREE Shipping by Amazon </span>
+              </div>
+            </div>
+            <div class="carousel-card">
+              <img
+                alt="#"
+                class="carousel-image"
+                src="https://images-na.ssl-images-amazon.com/images/I/61sT2ElLETL._AC_UL165_SR165,165_.jpg"
+              />
+              <div class="carousel-card-details">
+                <span class="carousel-image-details">
+                  JONZOO LCD Writing Tablet 11 inch, Erasable Writing Drawing
+                  Board Doodle Pads with Magnets, Electronic Drawing Tablet
+                  Writin...
+                </span>
+                <span class="carousel-rating-section">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                  <!-- <i class="fa-regular fa-star"></i> -->
+                  <span class="rating-count">4,369</span>
+                </span>
+                <span class="carousel-pricing">
+                  <sup class="price-symbol">INR</sup>
+                  <span class="price-whole">3,272.74</span>
+                </span>
+                <span class="amz-description"> FREE Shipping by Amazon </span>
+              </div>
+            </div>
+            <div class="carousel-card">
+              <img
+                alt="#"
+                class="carousel-image"
+                src="https://images-na.ssl-images-amazon.com/images/I/61sT2ElLETL._AC_UL165_SR165,165_.jpg"
+              />
+              <div class="carousel-card-details">
+                <span class="carousel-image-details">
+                  JONZOO LCD Writing Tablet 11 inch, Erasable Writing Drawing
+                  Board Doodle Pads with Magnets, Electronic Drawing Tablet
+                  Writin...
+                </span>
+                <span class="carousel-rating-section">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                  <!-- <i class="fa-regular fa-star"></i> -->
+                  <span class="rating-count">4,369</span>
+                </span>
+                <span class="carousel-pricing">
+                  <sup class="price-symbol">INR</sup>
+                  <span class="price-whole">3,272.74</span>
+                </span>
+                <span class="amz-description"> FREE Shipping by Amazon </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr class="divider" />
+        <div class="carousel-sign-in-section">
+          <div class="sign-in-title">See personalized recommendations</div>
+          <button class="sign-in-btn">Sign in</button>
+          <div class="sign-in-tooltip">
+            New customer? <span class="tooltip-link">Start here.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <a href="#" class="footer-back-to-top"> Back to top </a>
+      <div class="footer-vertical-col">
+        <div class="footer-vertical-row">
+          <div class="footer-link-col">
+            <div class="footer-col-head">Get to Know Us</div>
+            <ul>
+              <li type=".">Careers</li>
+              <li>Blog</li>
+              <li>About Amazon</li>
+              <li>Investor Relations</li>
+              <li>Amazon Devices</li>
+              <li>Amazon Science</li>
+            </ul>
+          </div>
+          <div class="footer-col-spacer"></div>
+          <div class="footer-link-col">
+            <div class="footer-col-head">Make Money with Us</div>
+            <ul>
+              <li>Sell products on Amazon</li>
+              <li>Sell on Amazon Business</li>
+              <li>Sell apps on Amazon</li>
+              <li>Become an Affiliate</li>
+              <li>Advertise Your Products</li>
+              <li>Self-Publish with Us</li>
+              <li>Host an Amazon Hub</li>
+              <li>>See More Make Money with Us</li>
+            </ul>
+          </div>
+          <div class="footer-col-spacer"></div>
+          <div class="footer-link-col">
+            <div class="footer-col-head">Amazon Payment Products</div>
+            <ul>
+              <li>Amazon Business Card</li>
+              <li>Shop with Points</li>
+              <li>Reload Your Balance</li>
+              <li>Amazon Currency Converter</li>
+            </ul>
+          </div>
+          <div class="footer-col-spacer"></div>
+
+          <div class="footer-link-col">
+            <div class="footer-col-head">Let Us Help You</div>
+            <ul>
+              <li>Amazon and COVID-19</li>
+              <li>Your Account</li>
+              <li>Your Orders</li>
+              <li>Shipping Rates & Policies</li>
+              <li>Returns & Replacements</li>
+              <li>Manage Your Content and Devices</li>
+              <li>Help</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-line">
+        <span class="footer-nav-logo">
+          <img
+            class="footer-line-logo"
+            alt="amz-image"
+            src="/Amazon Clone/amazon_logo.png"
+          />
+        </span>
+        <span class="footer-container">
+          <div class="footer-touch-link-btn">
+            <i class="fa-solid fa-globe"></i>
+            <span class="footer-line-text">English</span>
+            <i class="fa-solid fa-sort"></i>
+          </div>
+          <div class="footer-touch-link-btn">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <span class="footer-line-text">INR-Indian Rupee</span>
+          </div>
+          <div class="footer-touch-link-btn">
+            <img
+              src="https://cdn.britannica.com/33/4833-004-828A9A84/Flag-United-States-of-America.jpg"
+              alt="flag"
+              class="flag"
+            />
+            <span class="footer-line-text">United States</span>
+          </div>
+        </span>
+      </div>
+      <div class="footer-desc-line">
+        <table class="footer-more-on-amazon">
+          <tbody>
+            <tr>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Amazon Music
+                  <br />
+                  <span class="footer-desc-text">
+                    Stream Millions
+                    <br />
+                    of songs
+                  </span>
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Amazon Ads
+                  <br />
+                  <span class="footer-desc-text">
+                    Reach customers
+                    <br />
+                    wherever they
+                    <br />
+                    spend their time
+                  </span>
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  6pm
+                  <br />
+                  <span class="footer-desc-text"
+                    >Score deals<br />on fashion brands</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  AbeBooks
+                  <br />
+                  <span class="footer-desc-text"
+                    >Books, art<br />&amp; collectibles</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  ACX
+                  <br />
+                  <span class="footer-desc-text"
+                    >Audiobook Publishing<br />Made Easy</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Sell on Amazon
+
+                  <br />
+                  <span class="footer-desc-text">Start a Selling Account</span>
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Amazon Business
+                  <br />
+                  <span class="footer-desc-text"
+                    >Everything For<br />Your Business</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="footer-desc-item">
+                <a href="#">
+                  AmazonGlobal
+                  <br />
+                  <span class="footer-desc-text"
+                    >Ship Orders<br />Internationally</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Home Services
+                  <br />
+                  <span class="footer-desc-text"
+                    >Experienced Pros<br />Happiness Guarantee</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Amazon Web Services
+                  <br />
+                  <span class="footer-desc-text"
+                    >Scalable Cloud<br />Computing Services</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Audible
+                  <br />
+                  <span class="footer-desc-text"
+                    >Listen to Books &amp; Original<br />Audio
+                    Performances</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Box Office Mojo
+                  <br />
+                  <span class="footer-desc-text"
+                    >Find Movie<br />Box Office Data</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Goodreads
+                  <br />
+                  <span class="footer-desc-text"
+                    >Book reviews<br />&amp; recommendations</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  IMDb
+                  <br />
+                  <span class="footer-desc-text"
+                    >Movies, TV<br />&amp; Celebrities</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="footer-desc-item">
+                <a href="#">
+                  IMDbPro
+                  <br />
+                  <span class="footer-desc-text"
+                    >Get Info Entertainment<br />Professionals Need</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Kindle Direct Publishing
+                  <br />
+                  <span class="footer-desc-text"
+                    >Indie Digital &amp; Print Publishing<br />Made Easy
+                  </span>
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Prime Video Direct
+                  <br />
+                  <span class="footer-desc-text"
+                    >Video Distribution<br />Made Easy</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Shopbop
+                  <br />
+                  <span class="footer-desc-text"
+                    >Designer<br />Fashion Brands</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Woot!
+                  <br />
+                  <span class="footer-desc-text"
+                    >Deals and <br />Shenanigans</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Zappos
+                  <br />
+                  <span class="footer-desc-text"
+                    >Shoes &amp;<br />Clothing</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Ring
+                  <br />
+                  <span class="footer-desc-text"
+                    >Smart Home<br />Security Systems
+                  </span>
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  eero WiFi
+                  <br />
+                  <span class="footer-desc-text">
+                    Stream 4K Video
+                    <br />
+                    in Every Room
+                  </span>
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Blink
+                  <br />
+                  <span class="footer-desc-text"
+                    >Smart Security<br />for Every Home
+                  </span>
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Neighbors App
+                  <br />
+                  <span class="footer-desc-text">
+                    Real-Time Crime<br />&amp; Safety Alerts
+                  </span>
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  Amazon Subscription Boxes
+                  <br />
+                  <span class="footer-desc-text"
+                    >Top subscription boxes - right to your door</span
+                  >
+                </a>
+              </td>
+              <td class="footer-desc-spacer"></td>
+              <td class="footer-desc-item">
+                <a href="#">
+                  PillPack
+                  <br />
+                  <span class="footer-desc-text">Pharmacy Simplified</span>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer-copywright">
+        <ul>
+          <li>Conditions of Use</li>
+          <li>Privacy Notice</li>
+          <li>Consumer Health Data Privacy Disclosure</li>
+          <li>Your Ads Privacy Choices</li>
+          <span class="copywright-icon">
+            <i id="tick" class="fa-solid fa-check"></i>
+            <i id="cross" class="fa-solid fa-xmark"></i>
+          </span>
+        </ul>
+        <span>© 1996-2024, Amazon.com, Inc. or its affiliates</span>
+      </div>
+    </div>
+  </body>
+</html>
